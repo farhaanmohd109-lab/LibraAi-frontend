@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
-import { BookOpen, Clock, IndianRupee } from "lucide-react";
+
+import {
+  BookOpen,
+  Clock,
+  IndianRupee
+} from "lucide-react";
+
+import { API_BASE_URL } from "./config/env";
 import "./StudentDashboard.css";
 
 export default function StudentDashboard() {
@@ -11,36 +18,54 @@ export default function StudentDashboard() {
 
   useEffect(() => {
 
-    const fetchStudentData = async () => {
+    async function fetchStudentData() {
 
       try {
         const token = sessionStorage.getItem("access_token");
 
+        if (!token) {
+          throw new Error("Please log in again.");
+        }
+
         const headers = {
-          Authorization: `Bearer ${token}`,
+          Authorization: `Bearer ${token}`
         };
 
-        const [booksResponse, finesResponse] = await Promise.all([
+        const [booksResponse, finesResponse] =
+          await Promise.all([
 
-          fetch("http://localhost:8000/api/student/borrowings", {
-            headers,
-          }),
+            fetch(
+              `${API_BASE_URL}/api/student/borrowings`,
+              { headers }
+            ),
 
-          fetch("http://localhost:8000/api/student/fines", {
-            headers,
-          }),
+            fetch(
+              `${API_BASE_URL}/api/student/fines`,
+              { headers }
+            )
 
-        ]);
+          ]);
+
+        if (
+          booksResponse.status === 401 ||
+          finesResponse.status === 401
+        ) {
+          throw new Error(
+            "Session expired. Please log in again."
+          );
+        }
 
         if (!booksResponse.ok || !finesResponse.ok) {
-          throw new Error("Unable to retrieve student records.");
+          throw new Error(
+            "Unable to retrieve student records."
+          );
         }
 
         const booksData = await booksResponse.json();
         const finesData = await finesResponse.json();
 
         setBooks(booksData);
-        setFine(finesData.total_unpaid_fine);
+        setFine(finesData.total_unpaid_fine || 0);
 
       } catch (err) {
         setError(err.message);
@@ -48,26 +73,18 @@ export default function StudentDashboard() {
       } finally {
         setLoading(false);
       }
-    };
+    }
 
     fetchStudentData();
 
   }, []);
-
-  const now = new Date();
-
-  const today = [
-    now.getFullYear(),
-    String(now.getMonth() + 1).padStart(2, "0"),
-    String(now.getDate()).padStart(2, "0")
-  ].join("-");
 
   const activeBooks = books.filter(
     book => book.status === "Issued"
   );
 
   const overdueBooks = activeBooks.filter(
-    book => book.due_date < today
+    book => book.is_overdue
   );
 
   if (loading) {
@@ -75,7 +92,11 @@ export default function StudentDashboard() {
   }
 
   if (error) {
-    return <p>{error}</p>;
+    return (
+      <p className="student-error" role="alert">
+        {error}
+      </p>
+    );
   }
 
   return (
@@ -86,63 +107,34 @@ export default function StudentDashboard() {
       <div className="student-stats">
 
         <div className="student-stat">
-          <BookOpen size={24} />
+
+          <BookOpen size={24} color="#2563eb" />
+
           <p>Borrowed Books</p>
+
           <h2>{activeBooks.length}</h2>
+
         </div>
 
         <div className="student-stat">
-          <Clock size={24} />
+
+          <Clock size={24} color="#dc2626" />
+
           <p>Overdue Books</p>
+
           <h2>{overdueBooks.length}</h2>
+
         </div>
 
         <div className="student-stat">
-          <IndianRupee size={24} />
+
+          <IndianRupee size={24} color="#d97706" />
+
           <p>Outstanding Fine</p>
-          <h2>₹{fine}</h2>
+
+          <h2>₹{fine.toFixed(2)}</h2>
+
         </div>
-
-      </div>
-
-      <h2>My Borrowed Books</h2>
-
-      <div className="student-books">
-
-        {activeBooks.length === 0 && (
-          <p>No currently borrowed books.</p>
-        )}
-
-        {activeBooks.map((book, index) => (
-
-          <div className="student-book" key={index}>
-
-            <BookOpen size={24} />
-
-            <div className="student-book-info">
-
-              <h3>{book.title}</h3>
-              <p>{book.author}</p>
-              <p>Issued: {book.issue_date}</p>
-              <p>Due: {book.due_date}</p>
-
-            </div>
-
-            <span className={
-              book.due_date < today
-                ? "book-overdue"
-                : "book-active"
-            }>
-
-              {book.due_date < today
-                ? "Overdue"
-                : "Active"}
-
-            </span>
-
-          </div>
-
-        ))}
 
       </div>
 

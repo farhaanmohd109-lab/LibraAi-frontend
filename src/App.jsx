@@ -1,26 +1,29 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 import {
-  Bot, ArrowUpRight, CalendarDays, Clock,
-  FileText, Users, Bell, LayoutDashboard,
-  Laptop, Search, ChevronRight, LogOut
-} from 'lucide-react';
+  Bot,
+  ArrowUpRight,
+  CalendarDays,
+  BookOpen,
+  Bell,
+  LayoutDashboard,
+  Laptop,
+  Search,
+  ChevronRight,
+  LogOut
+} from "lucide-react";
 
-import IntelliDesk from './IntelliDesk';
-import Login from './Login';
-import StudentDashboard from './StudentDashboard';
+import IntelliDesk from "./IntelliDesk";
+import Login from "./Login";
+import StudentDashboard from "./StudentDashboard";
+import StudentCatalogue from "./StudentCatalogue";
+import BorrowedBooks from "./BorrowedBooks";
 
-import LibrarianLogin from './librarian/LibrarianLogin';
-import LibrarianDashboard from './librarian/LibrarianDashboard';
+import LibrarianLogin from "./librarian/LibrarianLogin";
+import LibrarianDashboard from "./librarian/LibrarianDashboard";
 
-import './Portal.css';
-
-const links = [
-  [CalendarDays, 'Find books', 'Search the catalogue'],
-  [Clock, 'Borrowing policies', 'Learn borrowing rules'],
-  [FileText, 'Digital resources', 'Explore academic materials'],
-  [Laptop, 'Library assistant', 'Get library help']
-];
+import "./Portal.css";
+import "./StudentPages.css";
 
 
 // =====================================
@@ -29,8 +32,39 @@ const links = [
 
 function CompanyPortal({ onOpen, student, onLogout }) {
 
+  const [page, setPage] = useState("Overview");
+
+  const navigation = [
+    [LayoutDashboard, "Overview"],
+    [BookOpen, "Catalogue"],
+    [CalendarDays, "Borrowing"]
+  ];
+
+  const links = [
+    [
+      BookOpen,
+      "Find books",
+      "Search the library catalogue",
+      () => setPage("Catalogue")
+    ],
+    [
+      CalendarDays,
+      "My borrowings",
+      "View borrowed books and due dates",
+      () => setPage("Borrowing")
+    ],
+    [
+      Laptop,
+      "Library assistant",
+      "Get AI-powered library help",
+      onOpen
+    ]
+  ];
+
   return (
     <div className="employee-portal">
+
+      {/* SIDEBAR */}
 
       <aside className="employee-nav">
 
@@ -39,34 +73,66 @@ function CompanyPortal({ onOpen, student, onLogout }) {
           <small>DIGITAL LIBRARY</small>
         </div>
 
-        <div className="employee-nav-active">
-          <LayoutDashboard size={18}/> Overview
-        </div>
+        {navigation.map(([Icon, name]) => (
 
-        <div><Users size={18}/> Catalogue</div>
-        <div><CalendarDays size={18}/> Borrowing</div>
-        <div><FileText size={18}/> Resources</div>
+          <button
+            key={name}
+            className={
+              page === name
+                ? "employee-nav-active"
+                : ""
+            }
+            onClick={() => setPage(name)}
+            aria-current={
+              page === name ? "page" : undefined
+            }
+          >
+            <Icon size={18} />
+            {name}
+          </button>
+
+        ))}
 
         <button onClick={onOpen}>
-          <Laptop size={18}/> Library assistant
+          <Laptop size={18} />
+          Library assistant
         </button>
 
         <button onClick={onLogout}>
-          <LogOut size={18}/> Logout
+          <LogOut size={18} />
+          Logout
         </button>
 
       </aside>
+
+
+      {/* MAIN CONTENT */}
 
       <main className="employee-main">
 
         <header className="employee-header">
 
-          <span>Library / Overview</span>
+          <span>Library / {page}</span>
 
           <div>
 
-            <Search size={19}/>
-            <Bell size={19}/>
+            <button
+              className="employee-header-action"
+              onClick={() => setPage("Catalogue")}
+              aria-label="Search catalogue"
+              title="Search catalogue"
+            >
+              <Search size={19} />
+            </button>
+
+            <button
+              className="employee-header-action"
+              onClick={() => setPage("Borrowing")}
+              aria-label="View borrowing records"
+              title="View borrowing records"
+            >
+              <Bell size={19} />
+            </button>
 
             <span className="employee-avatar">
               {student.name.slice(0, 2).toUpperCase()}
@@ -76,96 +142,153 @@ function CompanyPortal({ onOpen, student, onLogout }) {
 
         </header>
 
+
         <div className="employee-content">
 
-          <p className="employee-kicker">
-            PVPSIT LIBRARY
-          </p>
+          {/* =====================================
+              OVERVIEW PAGE
+          ===================================== */}
 
-          <h1>Welcome, {student.name}.</h1>
+          {page === "Overview" && (
 
-          <p>
-            Discover books and library resources with AI.
-          </p>
+            <>
 
-          <section className="employee-banner">
-
-            <div>
-
-              <small>SMART LIBRARY</small>
-
-              <h2>Find your next great read.</h2>
-
-              <p>
-                Search books, explore resources and ask
-                library questions.
+              <p className="employee-kicker">
+                PVPSIT LIBRARY
               </p>
 
-            </div>
+              <h1>Welcome, {student.name}.</h1>
 
-            <div
-              className="employee-banner-art"
-              aria-hidden="true"
-            >
-              ✳
-            </div>
+              <p>
+                Discover books and manage your library
+                account with AI.
+              </p>
 
-          </section>
+              <section className="employee-banner">
 
-          <StudentDashboard />
+                <div>
 
-          <h2>Quick access</h2>
+                  <small>SMART LIBRARY</small>
 
-          <div className="employee-grid">
+                  <h2>Find your next great read.</h2>
 
-            {links.map(([Icon, title, desc]) => (
+                  <p>
+                    Search books, manage borrowings
+                    and ask library questions.
+                  </p>
 
-              <div
-                className="employee-card"
-                key={title}
-              >
+                  <button
+                    className="employee-banner-button"
+                    onClick={() => setPage("Catalogue")}
+                  >
+                    Explore catalogue
+                    <ArrowUpRight size={16} />
+                  </button>
 
-                <Icon size={23}/>
+                </div>
 
-                <h3>{title}</h3>
+                <div
+                  className="employee-banner-art"
+                  aria-hidden="true"
+                >
+                  ✳
+                </div>
 
-                <p>{desc}</p>
+              </section>
 
-                <button onClick={onOpen}>
-                  Open assistant <ArrowUpRight size={14}/>
+
+              {/* STUDENT STATISTICS */}
+
+              <StudentDashboard />
+
+
+              {/* QUICK ACCESS */}
+
+              <h2>Quick access</h2>
+
+              <div className="employee-grid">
+
+                {links.map(([Icon, title, desc, action]) => (
+
+                  <div
+                    className="employee-card"
+                    key={title}
+                  >
+
+                    <Icon size={23} />
+
+                    <h3>{title}</h3>
+
+                    <p>{desc}</p>
+
+                    <button onClick={action}>
+                      Open <ArrowUpRight size={14} />
+                    </button>
+
+                  </div>
+
+                ))}
+
+              </div>
+
+
+              {/* EXPLORE LIBRARY */}
+
+              <section className="employee-news">
+
+                <h2>Explore the library</h2>
+
+                <button
+                  className="employee-news-link"
+                  onClick={() => setPage("Catalogue")}
+                >
+                  <span>Book catalogue</span>
+                  <ChevronRight size={17} />
                 </button>
 
-              </div>
+                <button
+                  className="employee-news-link"
+                  onClick={() => setPage("Borrowing")}
+                >
+                  <span>Borrowing history and fines</span>
+                  <ChevronRight size={17} />
+                </button>
 
-            ))}
+                <button
+                  className="employee-news-link"
+                  onClick={onOpen}
+                >
+                  <span>Ask the library assistant</span>
+                  <ChevronRight size={17} />
+                </button>
 
-          </div>
+              </section>
 
-          <section className="employee-news">
+              <small>
+                Demonstration portal · Sample library data
+              </small>
 
-            <h2>Explore the library</h2>
+            </>
 
-            {[
-              'Book catalogue',
-              'Library policies',
-              'Academic resources'
-            ].map(title => (
+          )}
 
-              <div key={title}>
 
-                <span>{title}</span>
+          {/* =====================================
+              CATALOGUE PAGE
+          ===================================== */}
 
-                <ChevronRight size={17}/>
+          {page === "Catalogue" && (
+            <StudentCatalogue />
+          )}
 
-              </div>
 
-            ))}
+          {/* =====================================
+              BORROWING PAGE
+          ===================================== */}
 
-          </section>
-
-          <small>
-            Demonstration portal · Sample library data
-          </small>
+          {page === "Borrowing" && (
+            <BorrowedBooks />
+          )}
 
         </div>
 
@@ -182,8 +305,6 @@ function CompanyPortal({ onOpen, student, onLogout }) {
 
 export default function App() {
 
-  // Authentication states
-
   const [student, setStudent] = useState(null);
 
   const [librarian, setLibrarian] = useState(null);
@@ -191,7 +312,7 @@ export default function App() {
   const [loginRole, setLoginRole] = useState("student");
 
 
-  // Chatbot states
+  // CHATBOT STATES
 
   const [open, setOpen] = useState(false);
 
@@ -200,7 +321,7 @@ export default function App() {
   const [cycle, setCycle] = useState(0);
 
 
-  // Animation references
+  // ANIMATION REFERENCES
 
   const launcher = useRef(null);
 
@@ -209,9 +330,7 @@ export default function App() {
   const timer = useRef(null);
 
 
-  // =====================================
   // OPEN CHATBOT
-  // =====================================
 
   const show = () => {
 
@@ -226,9 +345,7 @@ export default function App() {
   };
 
 
-  // =====================================
   // CLOSE CHATBOT
-  // =====================================
 
   const hide = () => {
 
@@ -247,9 +364,7 @@ export default function App() {
   };
 
 
-  // =====================================
   // RESET CHATBOT
-  // =====================================
 
   const resetChat = () => {
 
@@ -264,9 +379,7 @@ export default function App() {
   };
 
 
-  // =====================================
   // STUDENT LOGIN
-  // =====================================
 
   const handleStudentLogin = (data) => {
 
@@ -281,9 +394,7 @@ export default function App() {
   };
 
 
-  // =====================================
   // LIBRARIAN LOGIN
-  // =====================================
 
   const handleLibrarianLogin = (data) => {
 
@@ -298,9 +409,7 @@ export default function App() {
   };
 
 
-  // =====================================
   // LOGOUT
-  // =====================================
 
   const handleLogout = () => {
 
@@ -319,9 +428,7 @@ export default function App() {
   };
 
 
-  // =====================================
-  // CHATBOT ANIMATION CLEANUP
-  // =====================================
+  // ANIMATION CLEANUP
 
   useEffect(() => {
 
@@ -337,25 +444,25 @@ export default function App() {
     const t = setTimeout(() => {
 
       overlay.current
-        ?.querySelector('.portal-close-chat')
+        ?.querySelector(".portal-close-chat")
         ?.focus();
 
     }, 850);
 
     const listener = e => {
 
-      if (e.key === 'Escape') hide();
+      if (e.key === "Escape") hide();
 
     };
 
-    window.addEventListener('keydown', listener);
+    window.addEventListener("keydown", listener);
 
     return () => {
 
       clearTimeout(t);
 
       window.removeEventListener(
-        'keydown',
+        "keydown",
         listener
       );
 
@@ -364,9 +471,7 @@ export default function App() {
   }, [open]);
 
 
-  // =====================================
   // LOGIN ROLE SELECTION
-  // =====================================
 
   if (!student && !librarian) {
 
@@ -403,9 +508,7 @@ export default function App() {
   }
 
 
-  // =====================================
   // SHARED DASHBOARD AND CHATBOT
-  // =====================================
 
   const isLibrarian = Boolean(librarian);
 
@@ -414,8 +517,6 @@ export default function App() {
     <div className="portal-shell">
 
       <div inert={open || undefined}>
-
-        {/* Display dashboard based on login role */}
 
         {isLibrarian ? (
 
@@ -442,7 +543,7 @@ export default function App() {
         )}
 
 
-        {/* Shared chatbot launcher */}
+        {/* CHATBOT LAUNCHER */}
 
         <button
 
@@ -456,7 +557,7 @@ export default function App() {
 
         >
 
-          <Bot size={29}/>
+          <Bot size={29} />
 
           <span>Ask LibraAI</span>
 
@@ -465,12 +566,12 @@ export default function App() {
       </div>
 
 
-      {/* Shared chatbot background */}
+      {/* CHATBOT BACKGROUND */}
 
       <div
 
         className={`portal-veil ${
-          open ? 'is-open' : ''
+          open ? "is-open" : ""
         }`}
 
         aria-hidden="true"
@@ -478,14 +579,14 @@ export default function App() {
       />
 
 
-      {/* Shared chatbot overlay */}
+      {/* CHATBOT OVERLAY */}
 
       <section
 
         ref={overlay}
 
         className={`portal-chat-overlay ${
-          open ? 'is-open' : ''
+          open ? "is-open" : ""
         }`}
 
         inert={!open || undefined}

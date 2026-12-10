@@ -1,0 +1,251 @@
+.student-page {
+  width: 100%;
+  min-width: 0;
+  animation: studentPageEnter 0.35s ease;
+}
+
+@keyframes studentPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.student-page-banner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  margin: 25px 0;
+  border-radius: 18px;
+  background: linear-gradient(
+    120deg,
+    #16385e,
+    #2363a2
+  );
+  color: white;
+}
+
+.student-page-banner h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+}
+
+.student-page-banner p {
+  color: #dbeafe;
+}
+
+.student-search {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px;
+  background: white;
+  border: 1px solid #dce5ef;
+  border-radius: 14px;
+  margin: 24px 0;
+  color: #64748b;
+}
+
+.student-search input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  color: #18263a;
+  outline: none;
+  border: none;
+  padding: 10px;
+  font-size: 15px;
+}
+
+.student-search button,
+.student-primary-button {
+  padding: 12px 24px;
+  border-radius: 10px;
+  background: #1859aa;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.student-search button:hover,
+.student-primary-button:hover {
+  background: #174b8a;
+}
+
+.student-search button:disabled,
+.student-primary-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.student-table {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow-x: auto;
+  padding: 12px;
+  margin: 20px 0;
+  box-shadow: 0 6px 24px #00000005;
+}
+
+.student-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.student-table th,
+.student-table td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.student-table th {
+  background: #f1f5f9;
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.student-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.student-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.student-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.student-badge.green {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.student-badge.red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.student-badge.neutral {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.student-badge.blue {
+  background: #dbeafe;
+  color: #1859aa;
+}
+
+.student-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  padding: 55px 20px;
+  color: #64748b;
+}
+
+.student-empty svg {
+  color: #94a3b8;
+}
+
+.student-empty h3 {
+  color: #334155;
+  font-size: 19px;
+  font-weight: 600;
+}
+
+.student-error {
+  padding: 16px;
+  background: #fee2e2;
+  color: #b91c1c !important;
+  border-radius: 12px;
+  margin: 16px 0;
+}
+
+.student-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 24px 0;
+}
+
+.student-tabs button {
+  padding: 12px 18px;
+  background: white;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.student-tabs button.selected {
+  background: #eaf2ff;
+  color: #1859aa;
+  border-color: #bfdbfe;
+}
+
+.student-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.student-refresh {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: white;
+  border: 1px solid #dce5ef;
+  color: #1859aa;
+  cursor: pointer;
+}
+
+@media (max-width: 650px) {
+  .student-search {
+    gap: 5px;
+    padding: 8px;
+  }
+
+  .student-search button {
+    padding: 10px 14px;
+  }
+
+  .student-page-banner {
+    padding: 20px;
+  }
+
+  .student-table th,
+  .student-table td {
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .student-page {
+    animation: none;
+  }
+}
