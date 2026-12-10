@@ -197,3 +197,64 @@
   }
 
 }
+/* BLUE GRADIENT STUDENT CARDS */
+
+.employee-portal .student-stat,
+.employee-portal .employee-card,
+.employee-portal .employee-news {
+  background: linear-gradient(
+    120deg,
+    #16385e,
+    #2363a2
+  );
+
+  color: #ffffff;
+  border: 1px solid #ffffff15;
+  box-shadow: 0 8px 24px #16385e15;
+}
+
+/* Headings and values */
+
+.employee-portal .student-stat h2,
+.employee-portal .employee-card h3,
+.employee-portal .employee-news h2 {
+  color: #ffffff;
+}
+
+/* Descriptions */
+
+.employee-portal .student-stat p,
+.employee-portal .employee-card p {
+  color: #dbeafe;
+}
+
+/* Icons */
+
+.employee-portal .student-stat svg,
+.employee-portal .employee-card svg {
+  color: #ffffff;
+}
+
+/* Links and buttons */
+
+.employee-portal .employee-card button,
+.employee-portal .employee-news-link {
+  color: #ffffff;
+}
+
+.employee-portal .employee-news-link {
+  border-top: 1px solid #ffffff25;
+}
+
+.employee-portal .employee-card button:hover,
+.employee-portal .employee-news-link:hover {
+  color: #bfdbfe;
+}
+
+/* Hover effect */
+
+.employee-portal .student-stat:hover,
+.employee-portal .employee-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px #16385e35;
+}

@@ -650,3 +650,46 @@
     transition: none;
   }
 }
+/* BLUE GRADIENT LIBRARIAN CARDS */
+
+.lib-admin .admin-stats article {
+  background: linear-gradient(
+    120deg,
+    #16385e,
+    #2363a2
+  );
+
+  color: #ffffff;
+  border: 1px solid #ffffff15;
+
+  box-shadow: 0 8px 24px #16385e20;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Card labels */
+
+.lib-admin .admin-stats article small {
+  color: #dbeafe;
+}
+
+/* Statistics values */
+
+.lib-admin .admin-stats article h2 {
+  color: #ffffff;
+}
+
+/* Icons */
+
+.lib-admin .admin-stats article svg {
+  color: #ffffff;
+}
+
+/* Hover effect */
+
+.lib-admin .admin-stats article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px #16385e40;
+}
