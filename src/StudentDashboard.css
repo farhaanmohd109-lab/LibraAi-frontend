@@ -1,0 +1,95 @@
+.student-dashboard {
+  margin: 28px 0;
+}
+
+.student-dashboard h2 {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 18px 0;
+}
+
+.student-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.student-stat {
+  padding: 24px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  color: #334155;
+  transition: 0.2s ease;
+}
+
+.student-stat:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px #00000008;
+}
+
+.student-stat p {
+  margin-top: 12px;
+  color: #64748b;
+}
+
+.student-stat h2 {
+  font-size: 32px;
+  margin: 8px 0 0;
+  color: #0f172a;
+}
+
+.student-books {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.student-book {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.student-book-info {
+  flex: 1;
+}
+
+.student-book-info h3 {
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.student-book-info p {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 4px;
+}
+
+.book-overdue,
+.book-active {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.book-overdue {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+.book-active {
+  color: #16a34a;
+  background: #dcfce7;
+}
+
+@media (max-width: 650px) {
+  .student-stats {
+    grid-template-columns: 1fr;
+  }
+}
