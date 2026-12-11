@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+﻿import { useEffect, useRef, useState } from "react";
 
 import {
   Bot,
   ArrowUpRight,
   CalendarDays,
   BookOpen,
+  BookPlus,
   Bell,
   LayoutDashboard,
   Laptop,
@@ -18,6 +19,7 @@ import Login from "./Login";
 import StudentDashboard from "./StudentDashboard";
 import StudentCatalogue from "./StudentCatalogue";
 import BorrowedBooks from "./BorrowedBooks";
+import BookRequests from "./BookRequests";
 
 import LibrarianLogin from "./librarian/LibrarianLogin";
 import LibrarianDashboard from "./librarian/LibrarianDashboard";
@@ -37,7 +39,8 @@ function CompanyPortal({ onOpen, student, onLogout }) {
   const navigation = [
     [LayoutDashboard, "Overview"],
     [BookOpen, "Catalogue"],
-    [CalendarDays, "Borrowing"]
+    [CalendarDays, "Borrowing"],
+    [BookPlus, "Request a Book"]
   ];
 
   const links = [
@@ -191,7 +194,7 @@ function CompanyPortal({ onOpen, student, onLogout }) {
                   className="employee-banner-art"
                   aria-hidden="true"
                 >
-                  ✳
+                  âœ³
                 </div>
 
               </section>
@@ -265,7 +268,7 @@ function CompanyPortal({ onOpen, student, onLogout }) {
               </section>
 
               <small>
-                Demonstration portal · Sample library data
+                Demonstration portal Â· Sample library data
               </small>
 
             </>
@@ -288,6 +291,10 @@ function CompanyPortal({ onOpen, student, onLogout }) {
 
           {page === "Borrowing" && (
             <BorrowedBooks />
+          )}
+
+          {page === "Request a Book" && (
+            <BookRequests />
           )}
 
         </div>
@@ -622,3 +629,4 @@ export default function App() {
   );
 
 }
+
